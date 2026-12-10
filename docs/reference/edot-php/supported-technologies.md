@@ -43,6 +43,7 @@ Refer to [EDOT SDKs compatibility](opentelemetry://reference/compatibility/sdks.
 
 ## PHP versions
 
+- {applies_to}`edot_php: ga 1.11.0` EDOT PHP supports PHP versions 8.2 to 8.6.
 - {applies_to}`edot_php: ga 1.10.0` EDOT PHP supports PHP versions 8.2 to 8.5.
 - {applies_to}`edot_php: ga 1.0.0-1.9.2` EDOT PHP supports PHP versions 8.1 to 8.5.
 
@@ -79,13 +80,16 @@ The following frameworks are supported:
 The following libraries are supported:
 
 - Curl versions:
+  - {applies_to}`edot_php: ga 1.11.0` 8.2 to 8.6
   - {applies_to}`edot_php: ga 1.10.0` 8.2 to 8.5
   - {applies_to}`edot_php: ga 1.0.0-1.9.2` 8.1 to 8.5
 - HTTP Async (php-http/httplug) version 2.x
 - MySQLi versions:
+  - {applies_to}`edot_php: ga 1.11.0` 8.2 to 8.6
   - {applies_to}`edot_php: ga 1.10.0` 8.2 to 8.5
   - {applies_to}`edot_php: ga 1.0.0-1.9.2` 8.1 to 8.5
 - PDO versions:
+  - {applies_to}`edot_php: ga 1.11.0` 8.2 to 8.6
   - {applies_to}`edot_php: ga 1.10.0` 8.2 to 8.5
   - {applies_to}`edot_php: ga 1.0.0-1.9.2` 8.1 to 8.5
 - PSR-18 HTTP Client (`psr/http-client`)

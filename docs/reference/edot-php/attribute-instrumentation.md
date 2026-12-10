@@ -182,6 +182,19 @@ function computeResult(#[SpanAttribute] int $input): int
 }
 ```
 
+## Rules [edot-php-attribute-rules]
+
+{applies_to}`edot_php: ga 1.11.0` The following rules apply to `#[WithSpan]` and `#[SpanAttribute]`:
+
+- **Interfaces.** `#[WithSpan]` and `#[SpanAttribute]` on an interface method apply to the methods that implement it. EDOT PHP uses the interfaces of the class that declares the method. A subclass that inherits a method from a parent that doesn't implement the interface gets no span when only the subclass implements the interface. The `opentelemetry-php-instrumentation` extension has the same limitation. An attribute that EDOT PHP inherits for a parameter the implementation doesn't declare (for example, when the implementation is variadic) needs an explicit name, such as `#[SpanAttribute('name')]`.
+- **Values.** `#[SpanAttribute]` records only strings, integers, floats, booleans, and arrays. EDOT PHP skips `null`, objects, and closures. EDOT PHP passes the entries of `WithSpan(attributes: [...])` on as they are and ignores entries with an integer key, such as `['a', 'b']`. EDOT PHP records a by-reference parameter with its value at the time of the call.
+- **Names.** The name of `#[SpanAttribute]` must be a non-empty string. If you leave it out, EDOT PHP uses the parameter or property name. Any other name, such as an empty one or a constant that EDOT PHP can't evaluate, drops the attribute. A numeric name (`'123'`) stays a string key in the array that the handler gets. PHP code looks up such a key as an integer, so `isset($attributes['123'])` doesn't find it. You only see it when you iterate over the array.
+- **Variadic parameters.** `#[SpanAttribute]` on a variadic parameter records its first argument.
+- **Evaluating arguments.** EDOT PHP evaluates attribute arguments that are constant expressions (`SomeClass::CONST`, `new`) at run time. It evaluates the name, the kind, and the names of `#[SpanAttribute]` once per function in a request, and the `attributes` of `#[WithSpan]` on every call. An exception or `exit()` in this code never reaches the application. EDOT PHP logs it and skips the attribute.
+- **Properties.** EDOT PHP reads `#[SpanAttribute]` on a property from `$this` when the method is called. It doesn't record static properties, or a private property of a parent class when a subclass declares the method. Reading a property runs `__get()` or a property `get` hook, so any output or logging in them happens on every call of the method.
+- **Handlers.** An exception that the `#[WithSpan]` handlers throw doesn't reach the application. EDOT PHP logs the first exception of `pre()` and the first of `post()` for a function. It drops later ones for that function in the request without a log line.
+- **Together with `hook()`.** A function can have `#[WithSpan]` and hooks that you register with `hook()`. EDOT PHP creates the `#[WithSpan]` span after the pre hooks and ends it before the post hooks. Post hooks run in reverse order of their registration.
+
 ## Standard span attributes
 
 Every `#[WithSpan]` span includes these attributes from the declaration site:
