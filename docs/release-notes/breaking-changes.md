@@ -28,6 +28,20 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 % ::::
 % TEMPLATE END
 
+## Version 1.11.0 [edot-php-1.11.0-breaking-changes]
+
+::::{dropdown} Post hooks run in reverse order of registration
+Post hooks that you register with `hook()` now run in last-in, first-out (LIFO) order, as in the `opentelemetry-php-instrumentation` extension. Hooks that wrap the same function nest properly. When several post hooks replace the return value, the first registered hook now wins. The `#[WithSpan]` post handler runs before the post hooks of the function.
+
+**Impact**<br>
+Applications and instrumentations that register several post hooks on the same function and depend on the order might see different results.
+
+**Action**<br>
+Review code that registers several post hooks for the same function. Reorder the registrations if you need the previous order.
+
+View [upstream PR #177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177).
+::::
+
 ## Version 1.10.0 [edot-php-1.10.0-breaking-changes]
 
 ::::{dropdown} PHP 8.1 is no longer supported

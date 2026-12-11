@@ -99,7 +99,7 @@ test_package() {
                 --platform ${DOCKER_PLATFORM} \
                 -v ${PWD}:/source \
                 -e OTEL_PHP_LOG_LEVEL_STDERR=error \
-                php:${PHP_VERSION}-alpine sh -c "ls /source/_BUILT/packages && ${INSTALL_SMOKE} && ${TEST_LICENSE_FILES} && ${UNINSTALL_SMOKE} && ls -alR /opt/elastic"
+                "$(get_nts_php_docker_image "${PHP_VERSION}" musl "php:${PHP_VERSION}-alpine")" sh -c "ls /source/_BUILT/packages && ${INSTALL_SMOKE} && ${TEST_LICENSE_FILES} && ${UNINSTALL_SMOKE} && ls -alR /opt/elastic"
         ;;
         "deb")
             local INSTALL_SMOKE="dpkg -i  /source/_BUILT/packages/${PKG_FILENAME} && php /source/packaging/test/smokeTest.php ${SCOPE_NAME}"
@@ -108,7 +108,7 @@ test_package() {
                 --platform ${DOCKER_PLATFORM} \
                 -v ${PWD}:/source \
                 -e OTEL_PHP_LOG_LEVEL_STDERR=error \
-                php:${PHP_VERSION} sh -c "ls /source/_BUILT/packages && ${INSTALL_SMOKE} && ${TEST_LICENSE_FILES} && ${UNINSTALL_SMOKE} && ls -alR /opt/elastic"
+                "$(get_nts_php_docker_image "${PHP_VERSION}" glibc "php:${PHP_VERSION}")" sh -c "ls /source/_BUILT/packages && ${INSTALL_SMOKE} && ${TEST_LICENSE_FILES} && ${UNINSTALL_SMOKE} && ls -alR /opt/elastic"
         ;;
         "rpm")
             local INSTALL_PHP="cat /etc/redhat-release && dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-\$(grep -oP '(?<=release )\d+' /etc/redhat-release).noarch.rpm -y && dnf install https://rpms.remirepo.net/enterprise/remi-release-9.rpm -y && dnf install --setopt=install_weak_deps=False -y php${PHP_VERSION//./} php${PHP_VERSION//./}-syspaths"

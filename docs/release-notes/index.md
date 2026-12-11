@@ -27,6 +27,41 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % ### Fixes [edot-php-X.X.X-fixes]
 % *
 
+## 1.11.0 [edot-php-1.11.0-release-notes]
+
+Based on [opentelemetry-php-distro v0.9.1](https://github.com/open-telemetry/opentelemetry-php-distro/releases/tag/v0.9.1) (PR [#410](https://github.com/elastic/elastic-otel-php/pull/410)).
+
+### This release is based on the following OpenTelemetry PHP packages
+
+- [open-telemetry/api 1.13.0](https://packagist.org/packages/open-telemetry/api#1.13.0)
+- [open-telemetry/sdk 1.17.0](https://packagist.org/packages/open-telemetry/sdk#1.17.0)
+- [open-telemetry/context 1.7.0](https://packagist.org/packages/open-telemetry/context#1.7.0)
+
+### Features and enhancements [edot-php-1.11.0-features-enhancements]
+
+- **PHP 8.6 support** — EDOT PHP supports PHP 8.2 to 8.6. The packages require a non-thread-safe (NTS) build of PHP (upstream PR [#175](https://github.com/open-telemetry/opentelemetry-php-distro/pull/175))
+- **Observer API hooks for internal functions** — Hooks of internal functions use the Zend observer API instead of patching the function handler. Hooks of frameless functions (PHP 8.4 and later, for example `in_array()` or `str_contains()`) now run. A hook that you add after the function was called in the same request works from the next call (upstream PR [#180](https://github.com/open-telemetry/opentelemetry-php-distro/pull/180))
+- **Attribute rules documented** — Documents how `#[WithSpan]` and `#[SpanAttribute]` handle interfaces, values, names, variadic parameters, and properties. Refer to [Attribute-based instrumentation](/reference/edot-php/attribute-instrumentation.md#edot-php-attribute-rules) (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+
+### Fixes [edot-php-1.11.0-fixes]
+
+- Stops EDOT PHP from changing the observer handlers of other extensions when it's turned off (upstream PR [#180](https://github.com/open-telemetry/opentelemetry-php-distro/pull/180))
+- Stops swallowing a fatal error or the execution time limit inside an internal function when inferred spans are on. The script ends as it would without EDOT PHP (upstream PR [#180](https://github.com/open-telemetry/opentelemetry-php-distro/pull/180))
+- Ends the script when a post hook or the `#[WithSpan]` post handler calls `exit()`. The remaining post hooks still run first (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Keeps an `exit(code)` that EDOT PHP drops inside a pre hook, or while it evaluates `#[WithSpan]` or `#[SpanAttribute]` arguments, from changing the exit status of the process (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Logs the first exception that the `#[WithSpan]` handlers of a function throw instead of dropping it silently. Reads `#[SpanAttribute]` on a private property of a parent class when the method runs on an instance of a subclass (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Fixes a crash when a pre hook returns more arguments than the caller passed. Skipped parameters get their default values, and the returned array can use parameter names as keys (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Keeps the reference of an argument that you pass by reference when a pre hook returns the arguments. This also fixes a crash for internal functions such as `str_replace()` with `$count` (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Treats `hook('\\Some\\Class', '\\Some\\func')` and `hook('Some\\Class', 'Some\\func')` as the same hook (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Fixes the called class name that EDOT PHP passes to hooks of static methods, and passes the bound object to hooks of internal methods that you call through a closure (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Stops closures with different `#[WithSpan]` attributes, and trait methods that classes with different attributes use, from sharing metadata. `#[WithSpan]` also applies when you call the function through a closure that you create from a method or function, including with `Closure::fromCallable()` (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Fixes `#[WithSpan]` and `#[SpanAttribute]` argument handling. Exceptions and `exit()` raised while evaluating attribute arguments no longer reach the application. Attributes on interface methods apply to the implementation. Variadic and by-reference arguments work. EDOT PHP skips values that aren't valid attribute values (`null`, objects) and drops a `SpanAttribute` with an invalid name instead of renaming it (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Updates `guzzlehttp/guzzle` to 7.18.0 to fix the security advisories [GHSA-q8xj-qg45-4pvq](https://github.com/guzzle/guzzle/security/advisories/GHSA-q8xj-qg45-4pvq) and [GHSA-fhrc-5gm6-wm85](https://github.com/guzzle/guzzle/security/advisories/GHSA-fhrc-5gm6-wm85). Also updates other PHP dependencies to their latest compatible versions (upstream PR [#188](https://github.com/open-telemetry/opentelemetry-php-distro/pull/188))
+
+### Other [edot-php-1.11.0-other]
+
+- Updates the bundled `open-telemetry/api` to 1.13.0 and `open-telemetry/context` to 1.7.0. The `api` update removes the `OpenTelemetry\Config\SDK\Configuration\ComponentPlugin`, `ComponentProvider`, `ComponentProviderRegistry`, and `Context` aliases. Use the classes in `OpenTelemetry\API\Configuration\Config` and `OpenTelemetry\API\Configuration\Context` instead. The `context` update deprecates reading from and writing to the process environment through `EnvironmentGetterSetter` ([api 1.12.0→1.13.0](https://github.com/opentelemetry-php/api/compare/1.12.0...1.13.0), [context 1.6.0→1.7.0](https://github.com/opentelemetry-php/context/compare/1.6.0...1.7.0))
+
 ## 1.10.0 [edot-php-1.10.0-release-notes]
 
 Based on [opentelemetry-php-distro v0.8.0](https://github.com/open-telemetry/opentelemetry-php-distro/releases/tag/v0.8.0) (PR [#409](https://github.com/elastic/elastic-otel-php/pull/409)).
