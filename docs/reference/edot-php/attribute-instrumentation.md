@@ -184,7 +184,12 @@ function computeResult(#[SpanAttribute] int $input): int
 
 ## Rules [edot-php-attribute-rules]
 
-{applies_to}`edot_php: ga 1.11.0` The following rules apply to `#[WithSpan]` and `#[SpanAttribute]`:
+```{applies_to}
+product:
+  edot_php: ga 1.11.0
+```
+
+The following rules apply to `#[WithSpan]` and `#[SpanAttribute]`:
 
 - **Interfaces.** `#[WithSpan]` and `#[SpanAttribute]` on an interface method apply to the methods that implement it. EDOT PHP uses the interfaces of the class that declares the method. A subclass that inherits a method from a parent that doesn't implement the interface gets no span when only the subclass implements the interface. The `opentelemetry-php-instrumentation` extension has the same limitation. An attribute that EDOT PHP inherits for a parameter the implementation doesn't declare (for example, when the implementation is variadic) needs an explicit name, such as `#[SpanAttribute('name')]`.
 - **Values.** `#[SpanAttribute]` records only strings, integers, floats, booleans, and arrays. EDOT PHP skips `null`, objects, and closures. EDOT PHP passes the entries of `WithSpan(attributes: [...])` on as they are and ignores entries with an integer key, such as `['a', 'b']`. EDOT PHP records a by-reference parameter with its value at the time of the call.
