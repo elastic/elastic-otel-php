@@ -29,13 +29,13 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 ## 1.11.0 [edot-php-1.11.0-release-notes]
 
-Based on [opentelemetry-php-distro v0.9.0](https://github.com/open-telemetry/opentelemetry-php-distro/releases/tag/v0.9.0) (PR [#410](https://github.com/elastic/elastic-otel-php/pull/410)).
+Based on [opentelemetry-php-distro v0.9.1](https://github.com/open-telemetry/opentelemetry-php-distro/releases/tag/v0.9.1) (PR [#410](https://github.com/elastic/elastic-otel-php/pull/410)).
 
 ### This release is based on the following OpenTelemetry PHP packages
 
-- [open-telemetry/api 1.12.0](https://packagist.org/packages/open-telemetry/api#1.12.0)
+- [open-telemetry/api 1.13.0](https://packagist.org/packages/open-telemetry/api#1.13.0)
 - [open-telemetry/sdk 1.17.0](https://packagist.org/packages/open-telemetry/sdk#1.17.0)
-- [open-telemetry/context 1.6.0](https://packagist.org/packages/open-telemetry/context#1.6.0)
+- [open-telemetry/context 1.7.0](https://packagist.org/packages/open-telemetry/context#1.7.0)
 
 ### Features and enhancements [edot-php-1.11.0-features-enhancements]
 
@@ -56,6 +56,11 @@ Based on [opentelemetry-php-distro v0.9.0](https://github.com/open-telemetry/ope
 - Fixes the called class name that EDOT PHP passes to hooks of static methods, and passes the bound object to hooks of internal methods that you call through a closure (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
 - Stops closures with different `#[WithSpan]` attributes, and trait methods that classes with different attributes use, from sharing metadata. `#[WithSpan]` also applies when you call the function through a closure that you create from a method or function, including with `Closure::fromCallable()` (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
 - Fixes `#[WithSpan]` and `#[SpanAttribute]` argument handling. Exceptions and `exit()` raised while evaluating attribute arguments no longer reach the application. Attributes on interface methods apply to the implementation. Variadic and by-reference arguments work. EDOT PHP skips values that aren't valid attribute values (`null`, objects) and drops a `SpanAttribute` with an invalid name instead of renaming it (upstream PR [#177](https://github.com/open-telemetry/opentelemetry-php-distro/pull/177))
+- Updates `guzzlehttp/guzzle` to 7.18.0 to fix the security advisories [GHSA-q8xj-qg45-4pvq](https://github.com/guzzle/guzzle/security/advisories/GHSA-q8xj-qg45-4pvq) and [GHSA-fhrc-5gm6-wm85](https://github.com/guzzle/guzzle/security/advisories/GHSA-fhrc-5gm6-wm85). Also updates other PHP dependencies to their latest compatible versions (upstream PR [#188](https://github.com/open-telemetry/opentelemetry-php-distro/pull/188))
+
+### Other [edot-php-1.11.0-other]
+
+- Updates the bundled `open-telemetry/api` to 1.13.0 and `open-telemetry/context` to 1.7.0. The `api` update removes the `OpenTelemetry\Config\SDK\Configuration\ComponentPlugin`, `ComponentProvider`, `ComponentProviderRegistry`, and `Context` aliases. Use the classes in `OpenTelemetry\API\Configuration\Config` and `OpenTelemetry\API\Configuration\Context` instead. The `context` update deprecates reading from and writing to the process environment through `EnvironmentGetterSetter` ([api 1.12.0→1.13.0](https://github.com/opentelemetry-php/api/compare/1.12.0...1.13.0), [context 1.6.0→1.7.0](https://github.com/opentelemetry-php/context/compare/1.6.0...1.7.0))
 
 ## 1.10.0 [edot-php-1.10.0-release-notes]
 
