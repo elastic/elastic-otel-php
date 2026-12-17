@@ -27,6 +27,20 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % ### Fixes [edot-php-X.X.X-fixes]
 % *
 
+## 1.11.1 [edot-php-1.11.1-release-notes]
+
+Based on [opentelemetry-php-distro v0.9.2](https://github.com/open-telemetry/opentelemetry-php-distro/releases/tag/v0.9.2) (PR [#NNN](https://github.com/elastic/elastic-otel-php/pull/NNN)).
+
+### This release is based on the following OpenTelemetry PHP packages
+
+- [open-telemetry/api 1.13.0](https://packagist.org/packages/open-telemetry/api#1.13.0)
+- [open-telemetry/sdk 1.17.0](https://packagist.org/packages/open-telemetry/sdk#1.17.0)
+- [open-telemetry/context 1.7.0](https://packagist.org/packages/open-telemetry/context#1.7.0)
+
+### Fixes [edot-php-1.11.1-fixes]
+
+- Updates `guzzlehttp/guzzle` to 7.19.1 and `guzzlehttp/psr7` to 2.13.8 to fix the security advisory [GHSA-jxpx-53gf-mvvw](https://github.com/guzzle/guzzle/security/advisories/GHSA-jxpx-53gf-mvvw). EDOT PHP doesn't change any other PHP dependencies (upstream PR [#190](https://github.com/open-telemetry/opentelemetry-php-distro/pull/190), [guzzle 7.18.0→7.19.1](https://github.com/guzzle/guzzle/compare/7.18.0...7.19.1))
+
 ## 1.11.0 [edot-php-1.11.0-release-notes]
 
 Based on [opentelemetry-php-distro v0.9.1](https://github.com/open-telemetry/opentelemetry-php-distro/releases/tag/v0.9.1) (PR [#410](https://github.com/elastic/elastic-otel-php/pull/410)).
